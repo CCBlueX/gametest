@@ -9,7 +9,7 @@ COPY fetch.sh /usr/local/bin/fetch
 ARG PAPER_VERSION=26.3
 ARG PAPER_BUILD=248
 ARG GRIM_VERSION=2.3.75-e457d55
-ARG INTAVE_VERSION=dev-4f18a06dce40
+ARG INTAVE_VERSION=15.0.0-pre20
 ARG PLUGINHOOKER_VERSION=2.1.1
 RUN fetch fill paper "$PAPER_VERSION" "$PAPER_BUILD" paper.jar \
     && fetch modrinth grimac paper "$GRIM_VERSION" grimac.jar \

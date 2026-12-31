@@ -1,32 +1,34 @@
 package net.ccbluex.gametest.plugin.anticheat;
 
-import org.bukkit.entity.Player;
+import ac.intave.access.IntaveAccessor;
+import ac.intave.access.event.EventHandler;
+import ac.intave.access.event.EventPriority;
+import ac.intave.access.event.IntaveViolationEvent;
 
-import static net.ccbluex.gametest.plugin.anticheat.PluginEvents.getter;
-
-/** Intave's violations. */
+/** Intave's violations. Only loaded when Intave is installed. */
 final class IntaveProbe {
 
-    private IntaveProbe() {
+    private final Probe probe;
+
+    private IntaveProbe(Probe probe) {
+        this.probe = probe;
     }
 
-    static void start(PluginEvents events, Probe probe) throws ReflectiveOperationException {
-        var violation = events.event("de.jpx3.intave.access.check.event.IntaveViolationEvent");
-        var player = getter(violation, "player");
-        var check = getter(violation, "checkName");
-        var message = getter(violation, "message");
-        var details = getter(violation, "details");
-        var violations = getter(violation, "violationLevelAfterViolation");
-        // Intave raises it on network threads as well
-        events.listen(violation, event -> {
-            var level = (double) violations.invoke(event);
-            // Intave notes some things without counting them, such as a client that stalls while loading
-            if (level <= 0) {
-                return;
-            }
-            probe.flag(Anticheat.INTAVE, ((Player) player.invoke(event)).getUniqueId(), check.invoke(event), level,
-                message.invoke(event), details.invoke(event));
-        });
+    static Runnable start(Probe probe) {
+        var listener = new IntaveProbe(probe);
+        IntaveAccessor.unsafeAccess().events().register(listener);
+        return () -> IntaveAccessor.access().ifPresent(access -> access.events().unregister(listener));
+    }
+
+    // Intave raises it on network threads as well
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onViolation(IntaveViolationEvent event) {
+        var level = event.violationLevelAfterViolation();
+        // Intave notes some things without counting them, such as a client that stalls while loading
+        if (level <= 0) {
+            return;
+        }
+        probe.flag(Anticheat.INTAVE, event.playerId(), event.checkName(), level, event.message(), event.details());
     }
 
 }

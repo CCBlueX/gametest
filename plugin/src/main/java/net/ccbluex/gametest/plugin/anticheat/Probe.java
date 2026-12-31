@@ -12,7 +12,9 @@ import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -23,6 +25,7 @@ import java.util.stream.Collectors;
 public final class Probe implements Listener {
 
     private final TestPlayers players;
+    private final List<Runnable> shutdown = new ArrayList<>();
 
     private Probe(TestPlayers players) {
         this.players = players;
@@ -39,7 +42,7 @@ public final class Probe implements Listener {
             switch (anticheat) {
                 case VANILLA -> { }
                 case GRIM -> GrimProbe.start(owner, probe);
-                case INTAVE -> IntaveProbe.start(events, probe);
+                case INTAVE -> probe.shutdown.add(IntaveProbe.start(probe));
                 case VULCAN -> VulcanProbe.start(events, probe);
                 case MATRIX -> MatrixProbe.start(events, probe);
                 case SPARTAN -> SpartanProbe.start(events, probe);
@@ -49,6 +52,11 @@ public final class Probe implements Listener {
             }
         }
         return probe;
+    }
+
+    public void stop() {
+        shutdown.forEach(Runnable::run);
+        shutdown.clear();
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

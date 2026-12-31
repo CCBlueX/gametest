@@ -6,6 +6,7 @@ minecraft = "26.4.1"
 paper = "26.3.build.248-stable"
 paperweight = "2.0.0-beta.24"
 grim-api = "1.6.0.12"
+intave-access = "15.2.0"
 pluginhooker = "2.1.1"
 
 fabric-loom = "1.20-SNAPSHOT"
@@ -16,6 +17,7 @@ kotlin = "2.5.0"
 
 [libraries]
 grim-api = { group = "ac.grim.grimac", name = "GrimAPI", version.ref = "grim-api" }
+intave-access = { group = "ac.intave", name = "access", version.ref = "intave-access" }
 pluginhooker-api = { group = "dev.diona", name = "hooker-api", version.ref = "pluginhooker" }
 minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft" }
 fabric-loader = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric-loader" }

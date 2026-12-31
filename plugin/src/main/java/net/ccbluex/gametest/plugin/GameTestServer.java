@@ -21,11 +21,11 @@ import org.jspecify.annotations.Nullable;
 public final class GameTestServer extends JavaPlugin {
 
     private final TestPlayers players = new TestPlayers();
+    private @Nullable Probe probe;
     private @Nullable LogForwarder logs;
 
     @Override
     public void onEnable() {
-        Probe probe;
         try {
             Internals.verify();
             probe = Probe.start(this, players);
@@ -59,6 +59,9 @@ public final class GameTestServer extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (probe != null) {
+            probe.stop();
+        }
         DimensionRewriter.uninstall();
         if (logs != null) {
             logs.shutDown();

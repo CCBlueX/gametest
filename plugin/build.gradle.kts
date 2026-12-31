@@ -21,6 +21,7 @@ repositories {
 dependencies {
     paperweight.paperDevBundle(libs.versions.paper.get())
     compileOnly(libs.grim.api)
+    compileOnly(libs.intave.access)
     compileOnly(libs.pluginhooker.api)
 }
 
