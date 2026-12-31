@@ -1,18 +1,18 @@
 # What the plugin compiles against. The server it runs on is pinned in server/Dockerfile; keep both in step.
 [versions]
 jdk = "25"
-minecraft = "26.3"
+minecraft = "26.4.1"
 
 paper = "26.3.build.248-stable"
 paperweight = "2.0.0-beta.24"
 grim-api = "1.6.0.12"
 pluginhooker = "2.1.1"
 
-fabric-loom = "1.19-SNAPSHOT"
-fabric-loader = "0.19.5"
-fabric-api = "0.165.0+26.3"
-fabric-kotlin = "1.14.1+kotlin.2.4.20"
-kotlin = "2.4.20"
+fabric-loom = "1.20-SNAPSHOT"
+fabric-loader = "0.20.1"
+fabric-api = "0.170.1+26.4.1"
+fabric-kotlin = "1.14.4+kotlin.2.5.0"
+kotlin = "2.5.0"
 
 [libraries]
 grim-api = { group = "ac.grim.grimac", name = "GrimAPI", version.ref = "grim-api" }

@@ -20,7 +20,7 @@ flowchart LR
 | `docs/` | [The anticheats](docs/anticheats.md) and [the protocol](docs/protocol.md) |
 | `skills/` | [An agent skill](skills/gametest-harness/SKILL.md) with the harness API and the rules a test follows |
 
-Minecraft 26.3 on Java 25.
+The harness is for Minecraft 26.4.1, the server runs 26.3. Both need Java 25.
 
 ## Writing tests
 
@@ -31,7 +31,7 @@ repositories {
 
 dependencies {
     // In the client game test source set that fabricApi.configureTests creates
-    "gametestImplementation"("net.ccbluex:gametest-harness:2.0.0+26.3")
+    "gametestImplementation"("net.ccbluex:gametest-harness:2.0.1+26.4.1")
 }
 ```
 

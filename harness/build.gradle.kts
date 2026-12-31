@@ -7,7 +7,7 @@ plugins {
 val jdk = libs.versions.jdk.get().toInt()
 val minecraft = libs.versions.minecraft.get()
 
-// A tag v1.1.0 builds `1.1.0+26.3`, anything else `<version>+26.3-SNAPSHOT`
+// A tag v1.1.0 builds `1.1.0+26.4.1`, anything else `<version>+26.4.1-SNAPSHOT`
 val release = providers.environmentVariable("GITHUB_REF").orNull?.startsWith("refs/tags/v") == true
 version = "${project.version}+$minecraft" + if (release) "" else "-SNAPSHOT"
 
